@@ -2,8 +2,8 @@
   "repo": "cjpais/Handy",
   "follows": "branch",
   "branch": "main",
-  "commit": "e95d488805ed95268f5f0e7482b806c4d9851d51",
-  "date": "2026-11-27",
+  "commit": "da0efb5e43273ce8bd5901362079726b9843d62d",
+  "date": "2026-12-10",
   "conflicts": "stop",
   "runner": "macos-latest",
   "verify": "npm i -g bun@1 && bun install && bun run build && bun run check:translations && cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast"
