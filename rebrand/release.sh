@@ -12,5 +12,11 @@ git push origin HEAD:main
 GH_TOKEN="${DISPATCH_TOKEN:-$GH_TOKEN}" gh workflow run release.yml --ref main
 sleep 30
 RUN="$(gh run list --workflow release.yml --limit 1 --json databaseId -q '.[0].databaseId')"
-GH_TOKEN="${DISPATCH_TOKEN:-$GH_TOKEN}" gh run watch "$RUN" --exit-status --interval 60 >/dev/null
+# Poll rather than `gh run watch`: one server hiccup there would leave the release a draft.
+for _ in $(seq 1 180); do
+  RESULT="$(GH_TOKEN="${DISPATCH_TOKEN:-$GH_TOKEN}" gh run view "$RUN" --json status,conclusion -q '.status+":"+.conclusion' || true)"
+  case "$RESULT" in completed:*) break ;; esac
+  sleep 60
+done
+[ "$RESULT" = "completed:success" ] || { echo "::error::The release build ended as $RESULT"; exit 1; }
 gh release edit "v$NEW" --draft=false --latest   # the workflow leaves a draft
