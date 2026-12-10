@@ -527,7 +527,8 @@
       },
       "startHidden": {
         "label": "Uruchom ukryty",
-        "description": "Uruchom w zasobniku systemowym bez otwierania okna."
+        "description": "Uruchom bez otwierania okna.",
+        "needsTray": "Wymaga ikony w zasobniku systemowym. Bez niej zamknięcie okna zamyka Handy."
       },
       "autostart": {
         "label": "Uruchamiaj przy starcie",
@@ -535,7 +536,8 @@
       },
       "showTrayIcon": {
         "label": "Pokaż ikonę w zasobniku",
-        "description": "Wyświetlaj ikonę Voxflow w zasobniku systemowym."
+        "description": "Pokaż ikonę Voxflow w zasobniku systemowym. Gdy jest wyłączona, zamknięcie okna zamyka Voxflow.",
+        "descriptionMacos": "Pokaż ikonę Voxflow na pasku menu. Gdy jest wyłączona, Voxflow pozostaje w Docku."
       },
       "overlay": {
         "style": {

@@ -527,7 +527,8 @@
       },
       "startHidden": {
         "label": "Versteckt starten",
-        "description": "In den Systembereich starten, ohne das Fenster zu öffnen."
+        "description": "Starten, ohne das Fenster zu öffnen.",
+        "needsTray": "Erfordert das Symbol im Systembereich. Ohne das Symbol wird Handy beim Schließen des Fensters beendet."
       },
       "autostart": {
         "label": "Beim Start ausführen",
@@ -535,7 +536,8 @@
       },
       "showTrayIcon": {
         "label": "Taskleistensymbol anzeigen",
-        "description": "Das Voxflow-Symbol in der Taskleiste anzeigen."
+        "description": "Voxflow-Symbol im Systembereich anzeigen. Wenn es aus ist, wird Voxflow beim Schließen des Fensters beendet.",
+        "descriptionMacos": "Voxflow-Symbol in der Menüleiste anzeigen. Wenn es aus ist, bleibt Voxflow im Dock."
       },
       "overlay": {
         "style": {
