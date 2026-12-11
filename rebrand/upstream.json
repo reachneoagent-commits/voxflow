@@ -6,5 +6,5 @@
   "date": "2026-12-10",
   "conflicts": "stop",
   "runner": "macos-latest",
-  "verify": "npm i -g bun@1 && bun install && bun run build && bun run check:translations && cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast"
+  "verify": "npm i -g bun@1 && bun install && bun run build && bun run check:translations && cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast -- $SKIP_ARGS"
 }
