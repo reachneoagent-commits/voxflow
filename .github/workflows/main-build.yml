@@ -1,12 +1,11 @@
 name: "Main Branch Build"
 
-# Runs the full cross-platform build on every push to main so breakage is
-# caught before a manual release is triggered. Artifacts are kept for 30 days
-# so any commit on main has a downloadable, testable build.
+# Builds every platform. Started by hand only: it takes 7 runners, two of them
+# macOS, and the whole FlowApps org shares 20 (5 macOS), so running it on each
+# push held up releases. Updates and releases build the platforms they ship.
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
