@@ -8112,7 +8112,7 @@ dependencies = [
 
 [[package]]
 name = "voxflow"
-version = "0.10.5"
+version = "0.10.6"
 dependencies = [
  "anyhow",
  "apple-native-keyring-store",
