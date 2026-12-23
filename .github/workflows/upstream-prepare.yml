@@ -144,7 +144,7 @@ jobs:
           FIXER: ${{ needs.plan.outputs.fixer }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ needs.plan.outputs.fixer == 'claude' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NIM_MODEL: ""  # the larger built-in models
+          NIM_MODEL: "" # the larger built-in models
         run: |
           grep -E -B5 -A25 'FAILED|panicked|^error' "$RUNNER_TEMP/build.log" | head -600 > .git/build.log || tail -400 "$RUNNER_TEMP/build.log" > .git/build.log
           bash rebrand/fixer.sh "The merge is committed. The build or tests failed; the failures are in .git/build.log. Fix every one." 200
@@ -166,7 +166,7 @@ jobs:
           FIXER: ${{ needs.plan.outputs.fixer }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ needs.plan.outputs.fixer == 'claude' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NIM_MODEL: ""  # the larger built-in models
+          NIM_MODEL: "" # the larger built-in models
         run: |
           grep -E -B5 -A25 'FAILED|panicked|^error' "$RUNNER_TEMP/build.log" | head -600 > .git/build.log || tail -400 "$RUNNER_TEMP/build.log" > .git/build.log
           bash rebrand/fixer.sh "The merge is committed. The build or tests failed; the failures are in .git/build.log. Fix every one." 200
