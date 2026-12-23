@@ -6,7 +6,7 @@ NEW="${OLD%.*}.$(( ${OLD##*.} + 1 ))"
 sed -i "0,/\"version\": \"$OLD\"/ s//\"version\": \"$NEW\"/" package.json src-tauri/tauri.conf.json
 sed -i "0,/^version = \"$OLD\"/ s//version = \"$NEW\"/" src-tauri/Cargo.toml
 cargo update --workspace --manifest-path src-tauri/Cargo.toml
-sed -i "/releases\/download/ s/$OLD/$NEW/g" README.md
+sed -i -E "/releases\/download/ s/[0-9]+\.[0-9]+\.[0-9]+/$NEW/g" README.md  # whatever version it points at now
 git commit -qam "release: v$NEW (upstream update)"
 git push origin HEAD:main
 GH_TOKEN="${DISPATCH_TOKEN:-$GH_TOKEN}" gh workflow run release.yml --ref main
